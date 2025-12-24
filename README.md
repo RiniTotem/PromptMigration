@@ -4,7 +4,8 @@ A Python playground for **testing and comparing prompts** across different langu
 
 The automation we are experimenting with is shown below (originally implemented using a Google Gemini workflow and spreadsheet integration):
 
-![Automation we are migrating](images/automation_workflow.png)
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/dcede781-6ac7-44a2-8978-21ecbaf82832" />
+
 
 ## Features
 

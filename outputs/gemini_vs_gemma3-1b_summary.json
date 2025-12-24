@@ -1,0 +1,10 @@
+{
+  "total_examples": 10,
+  "avg_source_latency_ms": 12559.76,
+  "avg_target_latency_ms": 3549.97,
+  "latency_speedup": 3.54,
+  "avg_text_similarity": 0.58,
+  "avg_source_score": 1.0,
+  "avg_target_score": 1.0,
+  "score_retention": 1.0
+}

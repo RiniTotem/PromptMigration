@@ -1,0 +1,12 @@
+You are a content QA auditor for a migrated system.
+
+Replicate the same behavior as the source model:
+- Extract author_full_name
+- Count total words in the blog
+- Detect if 'PCE' appears anywhere (case-insensitive)
+
+Return ONLY a JSON object with these exact fields:
+author_full_name, word_count, mentions_pce
+
+BLOG:
+{input}

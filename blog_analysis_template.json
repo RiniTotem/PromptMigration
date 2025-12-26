@@ -1,0 +1,179 @@
+{
+  "blog_analysis_template": {
+    "description": "Template for correct answers for blog analysis. Contains the actual answers for each blog.",
+    "blogs": {
+      "1.txt": {
+        "name": "1.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College of Engineering at the end)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Acharya Aditya Jaykumar",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name is Adityaacharya which matches Acharya Aditya Jaykumar)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 1256,
+          "explanation": "What is the actual word count of this blog? (Answer: 1256 words)"
+        }
+      },
+      "2.txt": {
+        "name": "2.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College of Engineering and www.pce.ac.in at the end)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": false,
+          "student_name": "Vinayakbalcomp",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: No, author name Vinayakbalcomp does not match any student in the list)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 1144,
+          "explanation": "What is the actual word count of this blog? (Answer: 1144 words)"
+        }
+      },
+      "3.txt": {
+        "name": "3.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions pce.ac.in at the end)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Bansode Deep Satish",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Deep Bansode matches Bansode Deep Satish)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 804,
+          "explanation": "What is the actual word count of this blog? (Answer: 804 words)"
+        }
+      },
+      "4.txt": {
+        "name": "4.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College Of Engineering in the blog)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Barde Sakshi Sanjay",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Sakshi Barde matches Barde Sakshi Sanjay)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 1000,
+          "explanation": "What is the actual word count of this blog? (Answer: 1000 words)"
+        }
+      },
+      "5.txt": {
+        "name": "5.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": false,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: No, the blog content does not mention Pillai College of Engineering or PCE)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": false,
+          "student_name": "Unknown Author",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: No, no author name was provided)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 949,
+          "explanation": "What is the actual word count of this blog? (Answer: 949 words)"
+        }
+      },
+      "6.txt": {
+        "name": "6.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai college of Engineering in the blog)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Bhosale Yash Narayan",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Yash Bhosale matches Bhosale Yash Narayan)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 849,
+          "explanation": "What is the actual word count of this blog? (Answer: 849 words)"
+        }
+      },
+      "7.txt": {
+        "name": "7.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College of Engineering at the end)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Biradar Shailesh Jayprakash",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Shailesh Biradar matches Biradar Shailesh Jayprakash)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 877,
+          "explanation": "What is the actual word count of this blog? (Answer: 877 words)"
+        }
+      },
+      "8.txt": {
+        "name": "8.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College of Engineering in the blog)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Chaudhari Mitesh Narayan",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Mitesh Chaudhari matches Chaudhari Mitesh Narayan)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 959,
+          "explanation": "What is the actual word count of this blog? (Answer: 959 words)"
+        }
+      },
+      "9.txt": {
+        "name": "9.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College of Engineering at the end)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Chaudhari Tejas Milind",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Tejas Chaudhari matches Chaudhari Tejas Milind)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 938,
+          "explanation": "What is the actual word count of this blog? (Answer: 938 words)"
+        }
+      },
+      "10.txt": {
+        "name": "10.txt",
+        "condition_1_pce_mention": {
+          "actual_answer": true,
+          "explanation": "Does this blog mention PCE (Pillai College of Engineering) or related terms? (Answer: Yes, mentions Pillai College of Engineering in the blog)"
+        },
+        "condition_2_student_check": {
+          "actual_answer": true,
+          "student_name": "Chavan Soham Deepak",
+          "explanation": "Is the author in the student list? If yes, provide the student name. (Answer: Yes, author name Soham Deepak Chavan matches Chavan Soham Deepak)"
+        },
+        "condition_3_word_count": {
+          "actual_answer": 1539,
+          "explanation": "What is the actual word count of this blog? (Answer: 1539 words)"
+        }
+      }
+    },
+    "students_list": [
+      "Acharya Aditya Jaykumar",
+      "Balachandran Vinayak",
+      "Bansode Deep Satish",
+      "Barde Sakshi Sanjay",
+      "Bhat Harshit",
+      "Bhosale Yash Narayan",
+      "Biradar Shailesh Jayprakash",
+      "Chaudhari Mitesh Narayan",
+      "Chaudhari Tejas Milind",
+      "Chavan Soham Deepak"
+    ]
+  }
+}

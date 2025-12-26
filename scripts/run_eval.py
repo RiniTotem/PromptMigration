@@ -88,8 +88,8 @@ def main():
     
     # Configure models
     print("Configuring models...")
-    gemini_api_key = os.getenv("GEMINI_API_KEY", "AIzaSyCxqN-zVJmYS-YqSCvuMQP7dvX2ghKJ1do")
-    
+    #gemini_api_key = os.getenv("GEMINI_API_KEY", "AIzaSyCxqN-zVJmYS-YqSCvuMQP7dvX2ghKJ1do")
+    gemini_api_key = "AIzaSyCxqN-zVJmYS-YqSCvuMQP7dvX2ghKJ1do"
     print("  ├─ Testing Gemini API connection...", end="", flush=True)
     try:
         gemini = GeminiClient(api_key=gemini_api_key, model_name="gemini-2.5-flash")

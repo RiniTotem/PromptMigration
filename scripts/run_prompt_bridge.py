@@ -114,13 +114,13 @@ def run_calibration():
     # Load alignment tasks (use subset of blogs)
     all_examples = load_examples(ROOT / "data" / "eval_examples.jsonl")
     
-    # Create alignment tasks (first 1 blog only for faster testing)
+    # Create alignment tasks (first 3 blogs)
     alignment_tasks = [
         {
             'name': f'Blog Alignment {i+1}',
             'examples': [all_examples[i]]
         }
-        for i in range(min(1, len(all_examples)))  # Changed from 3 to 1
+        for i in range(min(3, len(all_examples)))  # Back to original 3
     ]
     
     # Initial prompt template

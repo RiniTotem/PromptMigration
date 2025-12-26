@@ -19,7 +19,7 @@ class GeminiClient(BaseModelClient):
         """
         self.name = model_name
         self.api_key = api_key
-        self._client = genai.Client(api_key=api_key)
+        self._client = genai.Client(api_key="AIzaSyCxqN-zVJmYS-YqSCvuMQP7dvX2ghKJ1do")
 
     def generate(self, prompt: str, **kwargs) -> Dict[str, Any]:
         """

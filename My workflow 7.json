@@ -1,0 +1,236 @@
+{
+  "name": "My workflow 7",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Add Blog",
+        "formDescription": "Working",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Add Blog",
+              "fieldType": "file",
+              "acceptFileTypes": ".txt"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e2da3d33-be6c-45df-aa84-914f7e8ece72",
+      "name": "On form submission",
+      "webhookId": "b4737262-2032-4cb6-8506-6706028c6d54"
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "Add_Blog",
+        "destinationKey": "blog",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3807432f-c8dd-4f6f-8562-8888f3909aab",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=In this blog: {{ $json.blog }}\n\nCheck whether:\nCondition_1. User Acknowledges their Educational Partner \"Pillai College of Engineering\" (PCE) \nCondition_2. Is the author name in the student list? -> Call tool \"check_student\" pass the name to check\nCondition_3. Check the word count -> Call tool \"word_count\" pass the blog to check\n\nReasoning: Always mention if you are using the tools or not, and mention which you used and which you did not. Also mention the result of the tool use.\n\nIn the end, output in proper JSON for all these:\nName, Condition_1, Condition_2, Condition_3, Reasoning",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        0
+      ],
+      "id": "35f8f701-4f2b-420e-b92f-209dac545d81",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        384,
+        192
+      ],
+      "id": "1c548325-9c91-4fc5-bfa4-5229693d8d47",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "l4DwUYeJj8DQBPDJ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to know if the student is present in the student list",
+        "jsCode": "const blogText = ($input.item.json.blog || \"\").toLowerCase();\n\nconst students = [\n    \"Acharya Aditya Jaykumar\",\n    \"Balachandran Vinayak\",\n    \"Bansode Deep Satish\",\n    \"Barde Sakshi Sanjay\",\n    \"Bhat Harshit\",\n    \"Bhosale Yash Narayan\",\n    \"Biradar Shailesh Jayprakash\",\n    \"Chaudhari Mitesh Narayan\",\n    \"Chaudhari Tejas Milind\",\n    \"Chavan Soham Deepak\"\n];\n\nlet matchedStudent = \"Unknown\";\n\nfor (const fullName of students) {\n    const parts = fullName.toLowerCase().split(\" \");\n    const firstName = parts[1]; // e.g., Aditya\n    const lastName = parts[0];  // e.g., Acharya\n    \n    // Check if BOTH the first name and last name appear in the text\n    if (blogText.includes(firstName) && blogText.includes(lastName)) {\n        matchedStudent = fullName;\n        break;\n    }\n}\n\nif (matchedStudent !== \"Unknown\") {\n    return `Match Found: This blog likely belongs to ${matchedStudent} (Partial name match successful).`;\n} else {\n    return \"No Match: Could not find a student from the list whose names appear in the text.\";\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        208
+      ],
+      "id": "3be923f0-b0ec-4593-bbe2-5b7967288be2",
+      "name": "check_student"
+    },
+    {
+      "parameters": {
+        "description": "=Tool to check the length of the blog. {{ $json.blog }}",
+        "jsCode": "const blogText = $input.item.json.blog || \"\";\nconst wordCount = blogText.trim().split(/\\s+/).length;\n\nreturn `The blog has ${wordCount} words.`;"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        720,
+        192
+      ],
+      "id": "75c0b44f-1e1a-4074-9b22-5db33049014e",
+      "name": "word_count"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1836e11-bb7d-45e6-a41e-63035e78b2ce",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        768,
+        0
+      ],
+      "id": "9f2475e7-8c65-460c-9b80-12dffa10de37",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"Name\": \"Adityaacharya\",\n\t\"Condition_1\": true,\n  \"Condition_2\": true,\n  \"Condition_3\": true,\n  \"Reasoning\": \"For Condition_1, the blog explicitly mentions 'Pillai College Of Engineering' at the end. For Condition_2, the `check_student` tool was used with the input 'Adityaacharya', and the tool returned 'Match Found: This blog likely belongs to Acharya Aditya Jaykumar (Partial name match successful).'. For Condition_3, the `word_count` tool was used with the entire blog content, and the tool returned 'The blog has 1256 words.'.\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        704,
+        304
+      ],
+      "id": "bff50dbc-dd4a-49ca-b49d-f8fb301aa839",
+      "name": "Structured Output Parser"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check_student": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "word_count": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "db7cf5ec-17c6-40b4-8981-86d785ea4b88",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d87f4252c2c484e1c29cd8ea352047faa52d3791c2fe912885f07b5a19c5989d"
+  },
+  "id": "2t2n6gSiUN7XQTSj",
+  "tags": []
+}

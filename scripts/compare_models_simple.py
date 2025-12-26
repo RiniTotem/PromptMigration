@@ -1,0 +1,176 @@
+import json
+import os
+from collections import defaultdict
+from difflib import SequenceMatcher
+
+def calculate_accuracy(generated_results, actual_answers):
+    """Calculate accuracy for each condition across all blogs."""
+    total_blogs = len(actual_answers['blog_analysis_template']['blogs'])
+    correct_condition_1 = 0
+    correct_condition_2 = 0
+    correct_condition_3 = 0
+    total_condition_3_diff = 0  # For average difference in word count
+    
+    for result in generated_results:
+        blog_name = result['Name']
+        if blog_name in actual_answers['blog_analysis_template']['blogs']:
+            actual = actual_answers['blog_analysis_template']['blogs'][blog_name]
+            
+            # Check condition 1 (PCE mention)
+            if result.get('Condition_1') == actual['condition_1_pce_mention']['actual_answer']:
+                correct_condition_1 += 1
+            
+            # Check condition 2 (student check)
+            if result.get('Condition_2') == actual['condition_2_student_check']['actual_answer']:
+                correct_condition_2 += 1
+            
+            # Check condition 3 (word count) - allow 5% tolerance
+            actual_word_count = actual['condition_3_word_count']['actual_answer']
+            generated_word_count = result.get('Condition_3', 0)
+            tolerance = actual_word_count * 0.05
+            if abs(generated_word_count - actual_word_count) <= tolerance:
+                correct_condition_3 += 1
+            else:
+                total_condition_3_diff += abs(generated_word_count - actual_word_count)
+    
+    accuracy_1 = correct_condition_1 / total_blogs if total_blogs > 0 else 0
+    accuracy_2 = correct_condition_2 / total_blogs if total_blogs > 0 else 0
+    accuracy_3 = correct_condition_3 / total_blogs if total_blogs > 0 else 0
+    
+    avg_word_count_diff = total_condition_3_diff / (total_blogs - correct_condition_3) if (total_blogs - correct_condition_3) > 0 else 0
+    
+    return {
+        'condition_1_accuracy': accuracy_1,
+        'condition_2_accuracy': accuracy_2,
+        'condition_3_accuracy': accuracy_3,
+        'avg_word_count_diff': avg_word_count_diff,
+        'total_blogs': total_blogs
+    }
+
+def calculate_output_quality(generated_results, reference_texts):
+    """Calculate output quality using simple text similarity."""
+    total_similarity = 0
+    comparison_count = 0
+    
+    for result in generated_results:
+        blog_name = result['Name']
+        
+        if blog_name in reference_texts['blog_analysis_template']['blogs']:
+            actual = reference_texts['blog_analysis_template']['blogs'][blog_name]
+            
+            # Create text representations for comparison
+            generated_text = f"Condition_1: {result.get('Condition_1')}, Condition_2: {result.get('Condition_2')}, Condition_3: {result.get('Condition_3')}, Reasoning: {result.get('Reasoning', '')}"
+            
+            reference_text = f"Condition_1: {actual['condition_1_pce_mention']['actual_answer']}, Condition_2: {actual['condition_2_student_check']['actual_answer']}, Condition_3: {actual['condition_3_word_count']['actual_answer']}, Reasoning: Actual answers from template"
+            
+            # Calculate similarity using SequenceMatcher
+            similarity = SequenceMatcher(None, generated_text.lower(), reference_text.lower()).ratio()
+            total_similarity += similarity
+            comparison_count += 1
+    
+    avg_similarity = total_similarity / comparison_count if comparison_count > 0 else 0
+    
+    return {
+        'similarity_score': avg_similarity
+    }
+
+def compare_models(gemma_results_path, gemini_results_path, actual_answers_path):
+    """Compare Gemma and Gemini model results."""
+    # Load results
+    with open(gemma_results_path, 'r', encoding='utf-8') as f:
+        gemma_results = json.load(f)
+    
+    with open(gemini_results_path, 'r', encoding='utf-8') as f:
+        gemini_results = json.load(f)
+    
+    with open(actual_answers_path, 'r', encoding='utf-8') as f:
+        actual_answers = json.load(f)
+    
+    print("Comparing Gemma vs Gemini model results...\n")
+    
+    # Calculate accuracy for both models
+    print("Gemma Model Accuracy:")
+    gemma_accuracy = calculate_accuracy(gemma_results, actual_answers)
+    print(f"  Condition 1 (PCE Mention) Accuracy: {gemma_accuracy['condition_1_accuracy']:.2%}")
+    print(f"  Condition 2 (Student Check) Accuracy: {gemma_accuracy['condition_2_accuracy']:.2%}")
+    print(f"  Condition 3 (Word Count) Accuracy: {gemma_accuracy['condition_3_accuracy']:.2%}")
+    print(f"  Average Word Count Difference: {gemma_accuracy['avg_word_count_diff']:.2f}")
+    print()
+    
+    print("Gemini Model Accuracy:")
+    gemini_accuracy = calculate_accuracy(gemini_results, actual_answers)
+    print(f"  Condition 1 (PCE Mention) Accuracy: {gemini_accuracy['condition_1_accuracy']:.2%}")
+    print(f"  Condition 2 (Student Check) Accuracy: {gemini_accuracy['condition_2_accuracy']:.2%}")
+    print(f"  Condition 3 (Word Count) Accuracy: {gemini_accuracy['condition_3_accuracy']:.2%}")
+    print(f"  Average Word Count Difference: {gemini_accuracy['avg_word_count_diff']:.2f}")
+    print()
+    
+    # Calculate output quality for both models
+    print("Gemma Model Output Quality (Text Similarity):")
+    gemma_quality = calculate_output_quality(gemma_results, actual_answers)
+    print(f"  Similarity Score: {gemma_quality['similarity_score']:.4f}")
+    print()
+    
+    print("Gemini Model Output Quality (Text Similarity):")
+    gemini_quality = calculate_output_quality(gemini_results, actual_answers)
+    print(f"  Similarity Score: {gemini_quality['similarity_score']:.4f}")
+    print()
+    
+    # Summary comparison
+    print("Summary Comparison:")
+    print(f"  Condition 1 Accuracy - Gemma: {gemma_accuracy['condition_1_accuracy']:.2%}, Gemini: {gemini_accuracy['condition_1_accuracy']:.2%}")
+    print(f"  Condition 2 Accuracy - Gemma: {gemma_accuracy['condition_2_accuracy']:.2%}, Gemini: {gemini_accuracy['condition_2_accuracy']:.2%}")
+    print(f"  Condition 3 Accuracy - Gemma: {gemma_accuracy['condition_3_accuracy']:.2%}, Gemini: {gemini_accuracy['condition_3_accuracy']:.2%}")
+    print(f"  Output Quality Score - Gemma: {gemma_quality['similarity_score']:.4f}, Gemini: {gemini_quality['similarity_score']:.4f}")
+    
+    # Determine winner for each metric
+    print("\nWinner for each metric:")
+    if gemma_accuracy['condition_1_accuracy'] > gemini_accuracy['condition_1_accuracy']:
+        print("  Condition 1 (PCE Mention): Gemma wins")
+    elif gemma_accuracy['condition_1_accuracy'] < gemini_accuracy['condition_1_accuracy']:
+        print("  Condition 1 (PCE Mention): Gemini wins")
+    else:
+        print("  Condition 1 (PCE Mention): Tie")
+        
+    if gemma_accuracy['condition_2_accuracy'] > gemini_accuracy['condition_2_accuracy']:
+        print("  Condition 2 (Student Check): Gemma wins")
+    elif gemma_accuracy['condition_2_accuracy'] < gemini_accuracy['condition_2_accuracy']:
+        print("  Condition 2 (Student Check): Gemini wins")
+    else:
+        print("  Condition 2 (Student Check): Tie")
+        
+    if gemma_accuracy['condition_3_accuracy'] > gemini_accuracy['condition_3_accuracy']:
+        print("  Condition 3 (Word Count): Gemma wins")
+    elif gemma_accuracy['condition_3_accuracy'] < gemini_accuracy['condition_3_accuracy']:
+        print("  Condition 3 (Word Count): Gemini wins")
+    else:
+        print("  Condition 3 (Word Count): Tie")
+        
+    if gemma_quality['similarity_score'] > gemini_quality['similarity_score']:
+        print("  Output Quality: Gemma wins")
+    elif gemma_quality['similarity_score'] < gemini_quality['similarity_score']:
+        print("  Output Quality: Gemini wins")
+    else:
+        print("  Output Quality: Tie")
+
+def main():
+    gemma_results_path = "gemma_blog_analysis_results.json"
+    gemini_results_path = "gemini_blog_analysis_results.json"
+    actual_answers_path = "blog_analysis_template.json"
+    
+    if not os.path.exists(gemma_results_path):
+        print(f"Error: {gemma_results_path} not found. Please run the Gemma analysis script first.")
+        return
+    
+    if not os.path.exists(gemini_results_path):
+        print(f"Error: {gemini_results_path} not found. Please run the Gemini analysis script first.")
+        return
+    
+    if not os.path.exists(actual_answers_path):
+        print(f"Error: {actual_answers_path} not found. Please ensure the template file exists with actual answers filled in.")
+        return
+    
+    compare_models(gemma_results_path, gemini_results_path, actual_answers_path)
+
+if __name__ == "__main__":
+    main()

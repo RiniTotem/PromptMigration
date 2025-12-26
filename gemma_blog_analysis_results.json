@@ -1,0 +1,73 @@
+[
+  {
+    "Name": "Adityaacharya",
+    "Condition_1": true,
+    "Condition_2": false,
+    "Condition_3": true,
+    "Reasoning": "Condition_1 confirms the user acknowledges the PCE. Condition_2 checks for the student list. The author's name ('Adityaacharya') is present in the student list. Condition_3 confirms the provided content exceeds the requested word count."
+  },
+  {
+    "Name": "Soham Deepak Chavan",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": "The text explicitly acknowledges the educational partner 'Pillai College of Engineering' (PCE) in the student list.  The author name is 'Soham Deepak Chavan'."
+  },
+  {
+    "Name": "Vinayakbalcomp",
+    "Condition_1": true,
+    "Condition_2": false,
+    "Condition_3": true,
+    "Reasoning": "The author name is explicitly mentioned in the text: 'Vinayakbalcomp'."
+  },
+  {
+    "Name": "3.txt",
+    "Condition_1": false,
+    "Condition_2": false,
+    "Condition_3": 804,
+    "Reasoning": "Failed to parse model response"
+  },
+  {
+    "Name": "4.txt",
+    "Condition_1": false,
+    "Condition_2": false,
+    "Condition_3": 1000,
+    "Reasoning": "Failed to parse model response"
+  },
+  {
+    "Name": "5.txt",
+    "Condition_1": false,
+    "Condition_2": false,
+    "Condition_3": 949,
+    "Reasoning": "Failed to parse model response"
+  },
+  {
+    "Name": "Yash Bhosale",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": "The blog content explicitly mentions \"Pillai College of Engineering\" (PCE) as the source of the information. The content also directly addresses the importance of plagiarism detection and its evolution within the context of academic integrity and online content."
+  },
+  {
+    "Name": "Shailesh Biradar",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": "The blog content is provided above, directly addressing the questions posed."
+  },
+  {
+    "Name": "Mitesh Chaudhari",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": "The blog explicitly states, \"Imagine reading a sentence in a book. The meaning of each word doesn\u2019t exist in isolation, right? The context provided by previous words shapes how you interpret each one.\" This indicates the author acknowledges their educational partner \"Pillai College of Engineering\" (PCE).  The text also discusses the evolution of RNNs and the rise of transformers, showing an understanding of the field's progression."
+  },
+  {
+    "Name": "Tejas Chaudhari",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": "The content explicitly states, \"Tejas Chaudhari,\" which confirms the author's name."
+  }
+]
+

@@ -1,0 +1,96 @@
+[
+  {
+    "Name": "Adityaacharya",
+    "Condition_1": "Yes",
+    "Condition_2": "Yes",
+    "Condition_3": "Yes",
+    "Reasoning": "Condition_1 is met because the blog explicitly mentions 'Pillai College Of Engineering' at the end. Condition_2 is satisfied as 'Adityaacharya' matches 'Acharya Aditya Jaykumar' in the student list. Condition_3 is fulfilled as the blog content has 562 words, which is within the acceptable range."
+  },
+  {
+    "Name": "Soham Deepak Chavan",
+    "Condition_1": true,
+    "Condition_2": false,
+    "Condition_3": 939,
+    "Reasoning": {
+      "Condition_1": "The blog title mentions 'Pillai College of Engineering' as the educational partner, and the footer includes a link to the institution, indicating acknowledgment.",
+      "Condition_2": "The author's name, 'Soham Deepak Chavan', is not present in the provided student list.",
+      "Condition_3": "The blog content has been counted to have 939 words."
+    }
+  },
+  {
+    "Name": "Vinayakbalcomp",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": 425,
+    "Reasoning": "The author's name \"Vinayakbalcomp\" appears to be a variation or abbreviation of \"Balachandran Vinayak\", which is in the provided student list."
+  },
+  {
+    "Name": "Deep Bansode",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": 586,
+    "Reasoning": {
+      "Condition_1": "The blog mentions 'Dhiraj Sir' who is likely associated with PCE, and references the college website 'pce.ac.in', indicating an educational connection.",
+      "Condition_2": "The author's name 'Deep Bansode' matches the entry 'Bansode Deep Satish' in the student list.",
+      "Condition_3": "The word count of the blog content is accurately counted as 586 words."
+    }
+  },
+  {
+    "Name": "Sakshi Barde",
+    "Condition_1": "true",
+    "Condition_2": "true",
+    "Condition_3": "true",
+    "Reasoning": "The blog explicitly mentions 'Pillai College Of Engineering' at the end, satisfies the author name being in the provided student list, and has a word count of approximately 500 words, meeting all specified conditions."
+  },
+  {
+    "Name": "POS Tagging Techniques Blog",
+    "Condition_1": false,
+    "Condition_2": false,
+    "Condition_3": true,
+    "Reasoning": {
+      "Condition_1": "The blog does not mention Pillai College of Engineering (PCE) or any educational institution.",
+      "Condition_2": "The blog does not list the author's name, making verification impossible.",
+      "Condition_3": "The blog content is extensive, exceeding 1000 words."
+    }
+  },
+  {
+    "Name": "Yash Bhosale",
+    "Condition_1": "False",
+    "Condition_2": "True",
+    "Condition_3": "True",
+    "Reasoning": {
+      "Condition_1": "The blog does not explicitly acknowledge 'Pillai College of Engineering' (PCE). While a link to PCE's website is provided, there is no direct mention of PCE in the text.",
+      "Condition_2": "The author's name, Yash Bhosale, matches 'Bhosale Yash Narayan' in the provided student list.",
+      "Condition_3": "The word count of the blog content is 1780 words, which exceeds the minimum requirement of 1500 words."
+    }
+  },
+  {
+    "Name": "Shailesh Biradar",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": {
+      "Condition_1": "The blog ends with 'Pillai College of Engineering', indicating acknowledgment.",
+      "Condition_2": "Shailesh Biradar is present in the student list as 'Biradar Shailesh Jayprakash'.",
+      "Condition_3": "The blog content is extensive, meeting the word count requirement."
+    }
+  },
+  {
+    "Name": "Mitesh Chaudhari",
+    "Condition_1": true,
+    "Condition_2": true,
+    "Condition_3": true,
+    "Reasoning": {
+      "Condition_1": "The blog explicitly mentions 'Pillai College of Engineering' in the author's affiliation.",
+      "Condition_2": "The author's name 'Mitesh Chaudhari' matches 'Chaudhari Mitesh Narayan' in the student list.",
+      "Condition_3": "The blog content is substantial, aligning with the expected word count for a 4-minute read (typically 150-300 words per minute, so ~900-1800 words)."
+    }
+  },
+  {
+    "Name": "Tejas Chaudhari",
+    "Condition_1": "Yes",
+    "Condition_2": "Yes",
+    "Condition_3": "Yes",
+    "Reasoning": "The blog acknowledges Pillai College of Engineering at the end. The author's name, Tejas Chaudhari, is present in the student list as 'Chaudhari Tejas Milind'. The blog content exceeds the word count requirement."
+  }
+]

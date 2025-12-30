@@ -1,0 +1,35 @@
+{
+  "Groq_LLaMA_3.1_8B": {
+    "model": "Groq_LLaMA_3.1_8B",
+    "top_techniques": [
+      "Effective zero-shot prompting",
+      "Use explicit step-by-step reasoning instructions",
+      "Use explicit step-by-step reasoning with validation",
+      "Provide structured organizational framework for response",
+      "Incorporate explicit premises into reasoning"
+    ],
+    "common_failures": [
+      "The shifted model output incorrectly reinterprets the problem by changing the initial number of sheep from 17 to 9, which contradicts the original task. It fails to recognize that 'all but 9 die' directly implies 9 survive from the original 17. The base model correctly solves the problem, while the shifted model introduces a logical error by misapplying the subtraction and rephrasing the problem with incorrect premises.",
+      "The shifted model output contains incorrect steps involving fractional measurements (1.25, 2.75 gallons) which are impossible with the given jug sizes. The solution violates the problem's constraints by assuming partial pours can achieve arbitrary volumes, whereas the task requires only full fills/empties. The base model's solution, while imperfect, followed valid integer-based steps.",
+      "The shifted model output does not solve the original task. It incorrectly analyzes a different problem (tracking water after step 11) instead of providing a valid method to measure exactly 4 gallons. The solution is entirely unrelated to the original jug problem and fails to address the task."
+    ],
+    "total_tests": 14,
+    "recommendations": [
+      "Use explicit step-by-step instructions"
+    ]
+  },
+  "Groq_Moonshot_K2": {
+    "model": "Groq_Moonshot_K2",
+    "top_techniques": [
+      "Effective zero-shot prompting",
+      "Use explicit step-by-step reasoning instructions"
+    ],
+    "common_failures": [
+      "The shifted output contains incorrect information: it changes the date from 2025 to 2024 and the location from Central Park to Riverside Park. The event name 'Independence Day Fireworks Spectacular' is fabricated and not present in the original text. This fails to correctly extract the required fields from the source text."
+    ],
+    "total_tests": 12,
+    "recommendations": [
+      "Use explicit step-by-step instructions"
+    ]
+  }
+}

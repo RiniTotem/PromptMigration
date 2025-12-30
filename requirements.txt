@@ -1,3 +1,0 @@
-# Python dependencies for Prompt Migration Engine
-google-genai>=0.1.0
-requests>=2.31.0
